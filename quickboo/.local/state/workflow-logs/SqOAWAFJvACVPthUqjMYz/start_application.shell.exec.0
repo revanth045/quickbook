@@ -1,0 +1,53 @@
+[1] 6687
+
+> @workspace/dashboard@0.0.0 dev /home/runner/workspace/artifacts/dashboard
+> vite --config vite.config.ts --host 0.0.0.0
+
+
+> @workspace/api-server@0.0.0 dev /home/runner/workspace/artifacts/api-server
+> export NODE_ENV=development && pnpm run build && pnpm run start
+
+
+> @workspace/api-server@0.0.0 build /home/runner/workspace/artifacts/api-server
+> node ./build.mjs
+
+Port 23183 is in use, trying another one...
+
+  [32m[1mVITE[22m v7.3.1[39m  [2mready in [0m[1m292[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m23184[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.31.95.130:[1m23184[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mCould not resolve "zod/v4"[0m
+
+    src/routes/expenses.ts:4:18:
+[37m      4 │ import { z } from [32m"zod/v4"[37m;
+        ╵                   [32m~~~~~~~~[0m
+
+  You can mark the path "zod/v4" as external to exclude it from the bundle,
+  which will remove this error and leave the unresolved path in the bundle.
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mCould not resolve "zod/v4"[0m
+
+    src/routes/bank-accounts.ts:4:18:
+[37m      4 │ import { z } from [32m"zod/v4"[37m;
+        ╵                   [32m~~~~~~~~[0m
+
+  You can mark the path "zod/v4" as external to exclude it from the bundle,
+  which will remove this error and leave the unresolved path in the bundle.
+
+2 errors
+Error: Build failed with 2 errors:
+src/routes/bank-accounts.ts:4:18: ERROR: Could not resolve "zod/v4"
+src/routes/expenses.ts:4:18: ERROR: Could not resolve "zod/v4"
+    at failureErrorWithLog (/home/runner/workspace/node_modules/[4m.pnpm[24m/esbuild@0.27.3/node_modules/[4mesbuild[24m/lib/main.js:1467:15)
+    at /home/runner/workspace/node_modules/[4m.pnpm[24m/esbuild@0.27.3/node_modules/[4mesbuild[24m/lib/main.js:926:25
+    at /home/runner/workspace/node_modules/[4m.pnpm[24m/esbuild@0.27.3/node_modules/[4mesbuild[24m/lib/main.js:1345:9
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)[39m {
+  errors: [36m[Getter/Setter][39m,
+  warnings: [36m[Getter/Setter][39m
+}
+[41m[30m ELIFECYCLE [39m[49m [31mCommand failed with exit code 1.[39m
+/home/runner/workspace/artifacts/api-server:
+[41m[30m ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL [39m[49m [31m@workspace/api-server@0.0.0 dev: `export NODE_ENV=development && pnpm run build && pnpm run start`[39m
+[31mExit status 1[39m

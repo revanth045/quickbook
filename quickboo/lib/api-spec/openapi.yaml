@@ -1,0 +1,2205 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: QuickBooks-style business platform API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: dashboard
+    description: Dashboard aggregates
+  - name: customers
+    description: Customer management
+  - name: vendors
+    description: Vendor management
+  - name: products
+    description: Product catalog
+  - name: quotes
+    description: Sales quotes
+  - name: estimates
+    description: Order confirmations / estimates
+  - name: invoices
+    description: AR invoices / billing
+  - name: purchase-orders
+    description: AP purchase orders
+  - name: bills
+    description: AP vendor bills
+  - name: inventory
+    description: Inventory management
+  - name: shipments
+    description: Shipment records
+  - name: tax-rates
+    description: Tax rate management
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  # CUSTOMERS
+  /customers:
+    get:
+      operationId: listCustomers
+      tags: [customers]
+      summary: List all customers
+      responses:
+        "200":
+          description: List of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Customer"
+    post:
+      operationId: createCustomer
+      tags: [customers]
+      summary: Create a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCustomerBody"
+      responses:
+        "201":
+          description: Created customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      tags: [customers]
+      summary: Get a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateCustomer
+      tags: [customers]
+      summary: Update a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCustomerBody"
+      responses:
+        "200":
+          description: Updated customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+    delete:
+      operationId: deleteCustomer
+      tags: [customers]
+      summary: Delete a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # VENDORS
+  /vendors:
+    get:
+      operationId: listVendors
+      tags: [vendors]
+      summary: List all vendors
+      responses:
+        "200":
+          description: List of vendors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Vendor"
+    post:
+      operationId: createVendor
+      tags: [vendors]
+      summary: Create a vendor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateVendorBody"
+      responses:
+        "201":
+          description: Created vendor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vendor"
+
+  /vendors/{id}:
+    get:
+      operationId: getVendor
+      tags: [vendors]
+      summary: Get a vendor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Vendor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vendor"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateVendor
+      tags: [vendors]
+      summary: Update a vendor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateVendorBody"
+      responses:
+        "200":
+          description: Updated vendor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vendor"
+    delete:
+      operationId: deleteVendor
+      tags: [vendors]
+      summary: Delete a vendor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # PRODUCTS
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductBody"
+      responses:
+        "201":
+          description: Created product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductBody"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete a product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # QUOTES
+  /quotes:
+    get:
+      operationId: listQuotes
+      tags: [quotes]
+      summary: List all quotes
+      responses:
+        "200":
+          description: List of quotes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Quote"
+    post:
+      operationId: createQuote
+      tags: [quotes]
+      summary: Create a quote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateQuoteBody"
+      responses:
+        "201":
+          description: Created quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+
+  /quotes/{id}:
+    get:
+      operationId: getQuote
+      tags: [quotes]
+      summary: Get a quote
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateQuote
+      tags: [quotes]
+      summary: Update a quote
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateQuoteBody"
+      responses:
+        "200":
+          description: Updated quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+    delete:
+      operationId: deleteQuote
+      tags: [quotes]
+      summary: Delete a quote
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /quotes/{id}/convert:
+    post:
+      operationId: convertQuoteToInvoice
+      tags: [quotes]
+      summary: Convert quote directly to invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                salesLead:
+                  type: ["string", "null"]
+      responses:
+        "201":
+          description: Created invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  # ESTIMATES
+  /estimates:
+    get:
+      operationId: listEstimates
+      tags: [estimates]
+      summary: List all estimates / order confirmations
+      responses:
+        "200":
+          description: List of estimates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Estimate"
+    post:
+      operationId: createEstimate
+      tags: [estimates]
+      summary: Create an estimate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEstimateBody"
+      responses:
+        "201":
+          description: Created estimate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Estimate"
+
+  /estimates/{id}:
+    get:
+      operationId: getEstimate
+      tags: [estimates]
+      summary: Get an estimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Estimate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Estimate"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateEstimate
+      tags: [estimates]
+      summary: Update an estimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEstimateBody"
+      responses:
+        "200":
+          description: Updated estimate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Estimate"
+    delete:
+      operationId: deleteEstimate
+      tags: [estimates]
+      summary: Delete an estimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /estimates/{id}/convert:
+    post:
+      operationId: convertEstimateToInvoice
+      tags: [estimates]
+      summary: Convert estimate to invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "201":
+          description: Created invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  # INVOICES
+  /invoices:
+    get:
+      operationId: listInvoices
+      tags: [invoices]
+      summary: List all invoices
+      responses:
+        "200":
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Invoice"
+    post:
+      operationId: createInvoice
+      tags: [invoices]
+      summary: Create an invoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInvoiceBody"
+      responses:
+        "201":
+          description: Created invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  /invoices/{id}:
+    get:
+      operationId: getInvoice
+      tags: [invoices]
+      summary: Get an invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateInvoice
+      tags: [invoices]
+      summary: Update an invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInvoiceBody"
+      responses:
+        "200":
+          description: Updated invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+    delete:
+      operationId: deleteInvoice
+      tags: [invoices]
+      summary: Delete an invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /invoices/{id}/pay:
+    post:
+      operationId: payInvoice
+      tags: [invoices]
+      summary: Mark invoice as paid
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PayInvoiceBody"
+      responses:
+        "200":
+          description: Paid invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  # PURCHASE ORDERS
+  /purchase-orders:
+    get:
+      operationId: listPurchaseOrders
+      tags: [purchase-orders]
+      summary: List all purchase orders
+      responses:
+        "200":
+          description: List of purchase orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PurchaseOrder"
+    post:
+      operationId: createPurchaseOrder
+      tags: [purchase-orders]
+      summary: Create a purchase order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePurchaseOrderBody"
+      responses:
+        "201":
+          description: Created purchase order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PurchaseOrder"
+
+  /purchase-orders/{id}:
+    get:
+      operationId: getPurchaseOrder
+      tags: [purchase-orders]
+      summary: Get a purchase order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Purchase order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PurchaseOrder"
+        "404":
+          description: Not found
+    patch:
+      operationId: updatePurchaseOrder
+      tags: [purchase-orders]
+      summary: Update a purchase order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePurchaseOrderBody"
+      responses:
+        "200":
+          description: Updated purchase order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PurchaseOrder"
+    delete:
+      operationId: deletePurchaseOrder
+      tags: [purchase-orders]
+      summary: Delete a purchase order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /purchase-orders/{id}/convert:
+    post:
+      operationId: convertPurchaseOrderToBill
+      tags: [purchase-orders]
+      summary: Convert purchase order to bill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "201":
+          description: Created bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+
+  # BILLS
+  /bills:
+    get:
+      operationId: listBills
+      tags: [bills]
+      summary: List all vendor bills
+      responses:
+        "200":
+          description: List of bills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bill"
+    post:
+      operationId: createBill
+      tags: [bills]
+      summary: Create a vendor bill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBillBody"
+      responses:
+        "201":
+          description: Created bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+
+  /bills/{id}:
+    get:
+      operationId: getBill
+      tags: [bills]
+      summary: Get a vendor bill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateBill
+      tags: [bills]
+      summary: Update a vendor bill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBillBody"
+      responses:
+        "200":
+          description: Updated bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+    delete:
+      operationId: deleteBill
+      tags: [bills]
+      summary: Delete a vendor bill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /bills/{id}/pay:
+    post:
+      operationId: payBill
+      tags: [bills]
+      summary: Mark bill as paid
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PayBillBody"
+      responses:
+        "200":
+          description: Paid bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+
+  # INVENTORY
+  /inventory:
+    get:
+      operationId: listInventory
+      tags: [inventory]
+      summary: List all inventory items
+      responses:
+        "200":
+          description: List of inventory items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InventoryItem"
+
+  /inventory/{id}:
+    get:
+      operationId: getInventoryItem
+      tags: [inventory]
+      summary: Get an inventory item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Inventory item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateInventoryItem
+      tags: [inventory]
+      summary: Update an inventory item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInventoryItemBody"
+      responses:
+        "200":
+          description: Updated inventory item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+
+  # SHIPMENTS
+  /shipments:
+    get:
+      operationId: listShipments
+      tags: [shipments]
+      summary: List all shipments
+      responses:
+        "200":
+          description: List of shipments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Shipment"
+    post:
+      operationId: createShipment
+      tags: [shipments]
+      summary: Create a shipment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateShipmentBody"
+      responses:
+        "201":
+          description: Created shipment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+
+  /shipments/{id}:
+    get:
+      operationId: getShipment
+      tags: [shipments]
+      summary: Get a shipment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Shipment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateShipment
+      tags: [shipments]
+      summary: Update a shipment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateShipmentBody"
+      responses:
+        "200":
+          description: Updated shipment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+
+  # TAX RATES
+  /tax-rates:
+    get:
+      operationId: listTaxRates
+      tags: [tax-rates]
+      summary: List all tax rates
+      responses:
+        "200":
+          description: List of tax rates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TaxRate"
+    post:
+      operationId: createTaxRate
+      tags: [tax-rates]
+      summary: Create a tax rate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTaxRateBody"
+      responses:
+        "201":
+          description: Created tax rate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxRate"
+
+  /tax-rates/{id}:
+    get:
+      operationId: getTaxRate
+      tags: [tax-rates]
+      summary: Get a tax rate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Tax rate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxRate"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateTaxRate
+      tags: [tax-rates]
+      summary: Update a tax rate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTaxRateBody"
+      responses:
+        "200":
+          description: Updated tax rate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxRate"
+    delete:
+      operationId: deleteTaxRate
+      tags: [tax-rates]
+      summary: Delete a tax rate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    DashboardStats:
+      type: object
+      properties:
+        cashIn:
+          type: number
+        cashOut:
+          type: number
+        arDue:
+          type: number
+        arOverdue:
+          type: number
+        apDue:
+          type: number
+        apOverdue:
+          type: number
+        overdueInvoiceCount:
+          type: integer
+        unpaidBillCount:
+          type: integer
+        totalCustomers:
+          type: integer
+        totalVendors:
+          type: integer
+        totalProducts:
+          type: integer
+        lowStockCount:
+          type: integer
+        recentInvoices:
+          type: array
+          items:
+            $ref: "#/components/schemas/Invoice"
+        recentBills:
+          type: array
+          items:
+            $ref: "#/components/schemas/Bill"
+      required:
+        - cashIn
+        - cashOut
+        - arDue
+        - arOverdue
+        - apDue
+        - apOverdue
+        - overdueInvoiceCount
+        - unpaidBillCount
+        - totalCustomers
+        - totalVendors
+        - totalProducts
+        - lowStockCount
+        - recentInvoices
+        - recentBills
+
+    LineItem:
+      type: object
+      properties:
+        productId:
+          type: ["integer", "null"]
+        description:
+          type: string
+        quantity:
+          type: number
+        unitPrice:
+          type: number
+        taxPercent:
+          type: number
+        discountPercent:
+          type: number
+      required: [description, quantity, unitPrice, taxPercent, discountPercent]
+
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        company:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        emails:
+          type: array
+          items:
+            type: string
+          nullable: true
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        zipCode:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        billingAddress:
+          type: object
+          nullable: true
+        shippingAddress:
+          type: object
+          nullable: true
+        taxExempt:
+          type: boolean
+        accountType:
+          type: ["string", "null"]
+          enum: [net30, net60, net90, cash_advance, cod, null]
+        creditLimit:
+          type: ["number", "null"]
+        salesRep:
+          type: ["string", "null"]
+        shippingAccountNumber:
+          type: ["string", "null"]
+        taxNumber:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, taxExempt, createdAt, updatedAt]
+
+    CreateCustomerBody:
+      type: object
+      properties:
+        name:
+          type: string
+        company:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        emails:
+          type: array
+          items:
+            type: string
+          nullable: true
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        zipCode:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        billingAddress:
+          type: object
+          nullable: true
+        shippingAddress:
+          type: object
+          nullable: true
+        taxExempt:
+          type: boolean
+        accountType:
+          type: ["string", "null"]
+          enum: [net30, net60, net90, cash_advance, cod, null]
+        creditLimit:
+          type: ["number", "null"]
+        salesRep:
+          type: ["string", "null"]
+        shippingAccountNumber:
+          type: ["string", "null"]
+        taxNumber:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+      required: [name]
+
+    UpdateCustomerBody:
+      type: object
+      properties:
+        name:
+          type: string
+        company:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        emails:
+          type: array
+          items:
+            type: string
+          nullable: true
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        zipCode:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        billingAddress:
+          type: object
+          nullable: true
+        shippingAddress:
+          type: object
+          nullable: true
+        taxExempt:
+          type: boolean
+        accountType:
+          type: ["string", "null"]
+          enum: [net30, net60, net90, cash_advance, cod, null]
+        creditLimit:
+          type: ["number", "null"]
+        salesRep:
+          type: ["string", "null"]
+        shippingAccountNumber:
+          type: ["string", "null"]
+        taxNumber:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+
+    Vendor:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        company:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        emails:
+          type: array
+          items:
+            type: string
+          nullable: true
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        zipCode:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        billingAddress:
+          type: object
+          nullable: true
+        shippingAddress:
+          type: object
+          nullable: true
+        taxExempt:
+          type: boolean
+        salesRep:
+          type: ["string", "null"]
+        einNumber:
+          type: ["string", "null"]
+        shippingAccountNumber:
+          type: ["string", "null"]
+        taxNumber:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, taxExempt, createdAt, updatedAt]
+
+    CreateVendorBody:
+      type: object
+      properties:
+        name:
+          type: string
+        company:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        emails:
+          type: array
+          items:
+            type: string
+          nullable: true
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        zipCode:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        billingAddress:
+          type: object
+          nullable: true
+        shippingAddress:
+          type: object
+          nullable: true
+        taxExempt:
+          type: boolean
+        salesRep:
+          type: ["string", "null"]
+        einNumber:
+          type: ["string", "null"]
+        shippingAccountNumber:
+          type: ["string", "null"]
+        taxNumber:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+      required: [name]
+
+    UpdateVendorBody:
+      type: object
+      properties:
+        name:
+          type: string
+        company:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        emails:
+          type: array
+          items:
+            type: string
+          nullable: true
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        state:
+          type: ["string", "null"]
+        zipCode:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        billingAddress:
+          type: object
+          nullable: true
+        shippingAddress:
+          type: object
+          nullable: true
+        taxExempt:
+          type: boolean
+        salesRep:
+          type: ["string", "null"]
+        einNumber:
+          type: ["string", "null"]
+        shippingAccountNumber:
+          type: ["string", "null"]
+        taxNumber:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        sku:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        salePrice:
+          type: number
+        costPrice:
+          type: number
+        taxPercent:
+          type: number
+        discountPercent:
+          type: number
+        discountAmount:
+          type: number
+        minOrderQty:
+          type: integer
+        preferredVendorId:
+          type: ["integer", "null"]
+        isInventoryItem:
+          type: boolean
+        unit:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, salePrice, costPrice, taxPercent, discountPercent, discountAmount, minOrderQty, isInventoryItem, createdAt, updatedAt]
+
+    CreateProductBody:
+      type: object
+      properties:
+        name:
+          type: string
+        sku:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        salePrice:
+          type: number
+        costPrice:
+          type: number
+        taxPercent:
+          type: number
+        discountPercent:
+          type: number
+        discountAmount:
+          type: number
+        minOrderQty:
+          type: integer
+        preferredVendorId:
+          type: ["integer", "null"]
+        isInventoryItem:
+          type: boolean
+        unit:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+      required: [name, salePrice, costPrice, taxPercent, discountPercent]
+
+    UpdateProductBody:
+      type: object
+      properties:
+        name:
+          type: string
+        sku:
+          type: ["string", "null"]
+        category:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        salePrice:
+          type: number
+        costPrice:
+          type: number
+        taxPercent:
+          type: number
+        discountPercent:
+          type: number
+        discountAmount:
+          type: number
+        minOrderQty:
+          type: integer
+        preferredVendorId:
+          type: ["integer", "null"]
+        isInventoryItem:
+          type: boolean
+        unit:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+
+    Quote:
+      type: object
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        status:
+          type: string
+          enum: [draft, sent, accepted, declined, expired]
+        salesLead:
+          type: ["string", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        subtotal:
+          type: number
+        taxTotal:
+          type: number
+        discountTotal:
+          type: number
+        total:
+          type: number
+        notes:
+          type: ["string", "null"]
+        expiresAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, customerId, customerName, status, lineItems, subtotal, taxTotal, discountTotal, total, createdAt, updatedAt]
+
+    CreateQuoteBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        status:
+          type: string
+          enum: [draft, sent, accepted, declined, expired]
+        salesLead:
+          type: ["string", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        notes:
+          type: ["string", "null"]
+        expiresAt:
+          type: ["string", "null"]
+          format: date-time
+      required: [customerId, lineItems]
+
+    UpdateQuoteBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        status:
+          type: string
+          enum: [draft, sent, accepted, declined, expired]
+        salesLead:
+          type: ["string", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        notes:
+          type: ["string", "null"]
+        expiresAt:
+          type: ["string", "null"]
+          format: date-time
+
+    Estimate:
+      type: object
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        quoteId:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [draft, approved, rejected, invoiced]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        subtotal:
+          type: number
+        taxTotal:
+          type: number
+        discountTotal:
+          type: number
+        total:
+          type: number
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, customerId, customerName, status, lineItems, subtotal, taxTotal, discountTotal, total, createdAt, updatedAt]
+
+    CreateEstimateBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        quoteId:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [draft, approved, rejected, invoiced]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        notes:
+          type: ["string", "null"]
+      required: [customerId, lineItems]
+
+    UpdateEstimateBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        status:
+          type: string
+          enum: [draft, approved, rejected, invoiced]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        notes:
+          type: ["string", "null"]
+
+    Invoice:
+      type: object
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        estimateId:
+          type: ["integer", "null"]
+        quoteId:
+          type: ["integer", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        salesLead:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, sent, pending, paid, overdue, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        subtotal:
+          type: number
+        taxTotal:
+          type: number
+        discountTotal:
+          type: number
+        total:
+          type: number
+        dueDate:
+          type: ["string", "null"]
+          format: date-time
+        paymentMethod:
+          type: ["string", "null"]
+          enum: [stripe, bank_transfer, check, cash, null]
+        paymentNote:
+          type: ["string", "null"]
+        paidAt:
+          type: ["string", "null"]
+          format: date-time
+        isQuickInvoice:
+          type: boolean
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, customerId, customerName, status, lineItems, subtotal, taxTotal, discountTotal, total, isQuickInvoice, createdAt, updatedAt]
+
+    CreateInvoiceBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        estimateId:
+          type: ["integer", "null"]
+        quoteId:
+          type: ["integer", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        salesLead:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, sent, pending, paid, overdue, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        dueDate:
+          type: ["string", "null"]
+          format: date-time
+        isQuickInvoice:
+          type: boolean
+        notes:
+          type: ["string", "null"]
+      required: [customerId, lineItems]
+
+    UpdateInvoiceBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        status:
+          type: string
+          enum: [draft, sent, pending, paid, overdue, cancelled]
+        trackingNumber:
+          type: ["string", "null"]
+        salesLead:
+          type: ["string", "null"]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        dueDate:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+
+    PayInvoiceBody:
+      type: object
+      properties:
+        paymentMethod:
+          type: string
+          enum: [stripe, bank_transfer, check, cash]
+        paymentNote:
+          type: ["string", "null"]
+      required: [paymentMethod]
+
+    PurchaseOrder:
+      type: object
+      properties:
+        id:
+          type: integer
+        vendorId:
+          type: integer
+        vendorName:
+          type: string
+        sourceInvoiceId:
+          type: ["integer", "null"]
+        poSequence:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [draft, sent, received, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        subtotal:
+          type: number
+        taxTotal:
+          type: number
+        total:
+          type: number
+        notes:
+          type: ["string", "null"]
+        expectedDate:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, vendorId, vendorName, status, lineItems, subtotal, taxTotal, total, createdAt, updatedAt]
+
+    CreatePurchaseOrderBody:
+      type: object
+      properties:
+        vendorId:
+          type: integer
+        sourceInvoiceId:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [draft, sent, received, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        notes:
+          type: ["string", "null"]
+        expectedDate:
+          type: ["string", "null"]
+          format: date-time
+      required: [vendorId, lineItems]
+
+    UpdatePurchaseOrderBody:
+      type: object
+      properties:
+        vendorId:
+          type: integer
+        status:
+          type: string
+          enum: [draft, sent, received, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        notes:
+          type: ["string", "null"]
+        expectedDate:
+          type: ["string", "null"]
+          format: date-time
+
+    Bill:
+      type: object
+      properties:
+        id:
+          type: integer
+        vendorId:
+          type: integer
+        vendorName:
+          type: string
+        purchaseOrderId:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [draft, received, paid, overdue, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        subtotal:
+          type: number
+        taxTotal:
+          type: number
+        total:
+          type: number
+        dueDate:
+          type: ["string", "null"]
+          format: date-time
+        paymentMethod:
+          type: ["string", "null"]
+          enum: [bank_transfer, check, cash, null]
+        paymentNote:
+          type: ["string", "null"]
+        paidAt:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, vendorId, vendorName, status, lineItems, subtotal, taxTotal, total, createdAt, updatedAt]
+
+    CreateBillBody:
+      type: object
+      properties:
+        vendorId:
+          type: integer
+        purchaseOrderId:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [draft, received, paid, overdue, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        dueDate:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+      required: [vendorId, lineItems]
+
+    UpdateBillBody:
+      type: object
+      properties:
+        vendorId:
+          type: integer
+        status:
+          type: string
+          enum: [draft, received, paid, overdue, cancelled]
+        lineItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+        dueDate:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+
+    PayBillBody:
+      type: object
+      properties:
+        paymentMethod:
+          type: string
+          enum: [bank_transfer, check, cash]
+        paymentNote:
+          type: ["string", "null"]
+      required: [paymentMethod]
+
+    InventoryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        productName:
+          type: string
+        sku:
+          type: ["string", "null"]
+        quantity:
+          type: number
+        reorderPoint:
+          type: number
+        unit:
+          type: ["string", "null"]
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, productId, productName, quantity, reorderPoint, updatedAt]
+
+    UpdateInventoryItemBody:
+      type: object
+      properties:
+        quantity:
+          type: number
+        reorderPoint:
+          type: number
+
+    Shipment:
+      type: object
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: integer
+        customerName:
+          type: string
+        invoiceId:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [pending, shipped, delivered, returned]
+        carrier:
+          type: ["string", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        shippedAt:
+          type: ["string", "null"]
+          format: date-time
+        deliveredAt:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, customerId, customerName, status, createdAt, updatedAt]
+
+    CreateShipmentBody:
+      type: object
+      properties:
+        customerId:
+          type: integer
+        invoiceId:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [pending, shipped, delivered, returned]
+        carrier:
+          type: ["string", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        shippedAt:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+      required: [customerId]
+
+    UpdateShipmentBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, shipped, delivered, returned]
+        carrier:
+          type: ["string", "null"]
+        trackingNumber:
+          type: ["string", "null"]
+        shippedAt:
+          type: ["string", "null"]
+          format: date-time
+        deliveredAt:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+
+    TaxRate:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        rate:
+          type: number
+        country:
+          type: ["string", "null"]
+        region:
+          type: ["string", "null"]
+        isDefault:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, rate, isDefault, createdAt, updatedAt]
+
+    CreateTaxRateBody:
+      type: object
+      properties:
+        name:
+          type: string
+        rate:
+          type: number
+        country:
+          type: ["string", "null"]
+        region:
+          type: ["string", "null"]
+        isDefault:
+          type: boolean
+      required: [name, rate]
+
+    UpdateTaxRateBody:
+      type: object
+      properties:
+        name:
+          type: string
+        rate:
+          type: number
+        country:
+          type: ["string", "null"]
+        region:
+          type: ["string", "null"]
+        isDefault:
+          type: boolean

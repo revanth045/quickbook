@@ -1,0 +1,1 @@
+{"version":3,"file":"payBillBody.d.ts","sourceRoot":"","sources":["../../../src/generated/types/payBillBody.ts"],"names":[],"mappings":"AAAA;;;;;;GAMG;AACH,OAAO,KAAK,EAAE,wBAAwB,EAAE,MAAM,4BAA4B,CAAC;AAE3E,MAAM,WAAW,WAAW;IAC1B,aAAa,EAAE,wBAAwB,CAAC;IACxC,gBAAgB;IAChB,WAAW,CAAC,EAAE,MAAM,GAAG,IAAI,CAAC;CAC7B"}
